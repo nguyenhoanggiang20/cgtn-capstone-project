@@ -1,0 +1,16 @@
+{
+  "title": "Flash Sale Management",
+  "flashSaleTitle": "Title",
+  "endTime": "End Time",
+  "selectProduct": "Select Product",
+  "selectedProducts": "Selected Products",
+  "save": "Save",
+  "saving": "Saving...",
+  "saveSuccess": "Flash sale saved successfully",
+  "saveError": "Failed to save flash sale",
+  "selectEndTime": "Please select end time",
+  "selectAtLeastOneProduct": "Please select at least one product",
+  "remove": "Remove",
+  "enterTitle": "Enter title"
+}
+

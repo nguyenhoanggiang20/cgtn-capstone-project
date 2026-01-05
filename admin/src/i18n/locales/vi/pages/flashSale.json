@@ -1,0 +1,16 @@
+{
+  "title": "Quản lý Flash Sale",
+  "flashSaleTitle": "Tiêu đề",
+  "endTime": "Thời gian kết thúc",
+  "selectProduct": "Chọn sản phẩm",
+  "selectedProducts": "Sản phẩm đã chọn",
+  "save": "Lưu",
+  "saving": "Đang lưu...",
+  "saveSuccess": "Lưu flash sale thành công",
+  "saveError": "Không thể lưu flash sale",
+  "selectEndTime": "Vui lòng chọn thời gian kết thúc",
+  "selectAtLeastOneProduct": "Vui lòng chọn ít nhất một sản phẩm",
+  "remove": "Xóa",
+  "enterTitle": "Nhập tiêu đề"
+}
+

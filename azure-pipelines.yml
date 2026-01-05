@@ -1,0 +1,98 @@
+# Azure Pipeline for GearViet Project
+# Builds and deploys admin (React), client (Next.js), and server (Node.js) components
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+  paths:
+    include:
+      - admin/*
+      - client/*
+      - server/*
+
+variables:
+  nodeVersion: '18.x'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+# Install Node.js
+- task: NodeTool@0
+  displayName: 'Install Node.js'
+  inputs:
+    versionSpec: $(nodeVersion)
+
+# Install dependencies and build Admin (React)
+- script: |
+    cd admin
+    npm ci
+    npm run build
+  displayName: 'Build Admin (React)'
+
+# Install dependencies and build Client (Next.js)
+- script: |
+    cd client
+    npm ci
+    npm run build
+  displayName: 'Build Client (Next.js)'
+
+# Install dependencies for Server (Node.js)
+- script: |
+    cd server
+    npm ci
+  displayName: 'Install Server Dependencies'
+
+# Run linting for Admin
+- script: |
+    cd admin
+    npm run lint
+  displayName: 'Lint Admin Code'
+  continueOnError: true
+
+# Run linting for Client
+- script: |
+    cd client
+    npm run lint
+  displayName: 'Lint Client Code'
+  continueOnError: true
+
+# Run tests for Server
+- script: |
+    cd server
+    npm test
+  displayName: 'Test Server'
+  continueOnError: true
+
+# Publish build artifacts
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Admin Build Artifacts'
+  inputs:
+    pathToPublish: 'admin/build'
+    artifactName: 'admin-build'
+    publishLocation: 'Container'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Client Build Artifacts'
+  inputs:
+    pathToPublish: 'client/.next'
+    artifactName: 'client-build'
+    publishLocation: 'Container'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Server Artifacts'
+  inputs:
+    pathToPublish: 'server'
+    artifactName: 'server-code'
+    publishLocation: 'Container'
+
+# Deploy to Azure Static Web Apps
+- task: AzureStaticWebApp@0
+  displayName: 'Deploy to Azure Static Web Apps'
+  inputs:
+    app_location: '/'
+    api_location: 'server'
+    output_location: 'client/.next'
+    azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_TOKEN)
